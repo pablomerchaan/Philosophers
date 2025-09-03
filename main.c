@@ -25,30 +25,30 @@ void	cleanup(t_rules *rules)
 void	one_philo(t_philo *philo, t_rules *rules)
 {
 		pthread_mutex_lock(philo->left_fork);
-    print_action(rules, philo->id, "has taken a fork");
-    precise_usleep(rules->time_to_die, rules);
-    print_action(rules, philo->id, "died");
-    rules->end_simulation = 1;
-    pthread_mutex_unlock(philo->left_fork);
+	print_action(rules, philo->id, "has taken a fork");
+	precise_usleep(rules->time_to_die, rules);
+	print_action(rules, philo->id, "died");
+	rules->end_simulation = 1;
+	pthread_mutex_unlock(philo->left_fork);
 }
 
 void precise_usleep(long long time_ms, t_rules *rules)
 {
-    long long start = get_time_ms();
-    while ((get_time_ms() - start) < time_ms)
+	long long start = get_time_ms();
+	while ((get_time_ms() - start) < time_ms)
 		{
-      usleep(500);
+	  usleep(500);
 			if (rules->end_simulation)
-        break;
+		break;
 		}
 }
 
 void print_action(t_rules *rules, int id, char *action)
 {
-    pthread_mutex_lock(&rules->print_lock);
-    if (!rules->end_simulation)
-        printf("%lld %d %s\n", get_time_ms() - rules->start_time, id, action);
-    pthread_mutex_unlock(&rules->print_lock);
+	pthread_mutex_lock(&rules->print_lock);
+	if (!rules->end_simulation)
+		printf("%lld %d %s\n", get_time_ms() - rules->start_time, id, action);
+	pthread_mutex_unlock(&rules->print_lock);
 }
 
 int	main(int argc, char **argv)

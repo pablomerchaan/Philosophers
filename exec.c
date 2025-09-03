@@ -2,24 +2,24 @@
 
 void philo_eat(t_philo *philo)
 {
-    pthread_mutex_lock(philo->left_fork);
-    print_action(philo->rules, philo->id, "has taken a fork");
-    pthread_mutex_lock(philo->right_fork);
-    print_action(philo->rules, philo->id, "has taken a fork");
-    pthread_mutex_lock(&philo->rules->meal_lock);
-    philo->last_meal = get_time_ms();
-    philo->meals_eaten++;
-    pthread_mutex_unlock(&philo->rules->meal_lock);
-    print_action(philo->rules, philo->id, "is eating");
-    precise_usleep(philo->rules->time_to_eat, philo->rules);
-    pthread_mutex_unlock(philo->right_fork);
-    pthread_mutex_unlock(philo->left_fork);
+	pthread_mutex_lock(philo->left_fork);
+	print_action(philo->rules, philo->id, "has taken a fork");
+	pthread_mutex_lock(philo->right_fork);
+	print_action(philo->rules, philo->id, "has taken a fork");
+	pthread_mutex_lock(&philo->rules->meal_lock);
+	philo->last_meal = get_time_ms();
+	philo->meals_eaten++;
+	pthread_mutex_unlock(&philo->rules->meal_lock);
+	print_action(philo->rules, philo->id, "is eating");
+	precise_usleep(philo->rules->time_to_eat, philo->rules);
+	pthread_mutex_unlock(philo->right_fork);
+	pthread_mutex_unlock(philo->left_fork);
 }
 
 void *routine(void *arg)
 {
-    t_philo *philo;
-    t_rules *rules;
+	t_philo *philo;
+	t_rules *rules;
 
 		philo = (t_philo *)arg;
 		rules = philo->rules;
@@ -28,16 +28,16 @@ void *routine(void *arg)
 			one_philo(philo, rules);
 			return (NULL);
 		}
-    if (philo->id % 2 == 0)
-        usleep(1000);
-    while (!rules->end_simulation)
-    {
-        print_action(rules, philo->id, "is thinking");
-        philo_eat(philo);
-        print_action(rules, philo->id, "is sleeping");
-        precise_usleep(rules->time_to_sleep, rules);
-    }
-    return (NULL);
+	if (philo->id % 2 == 0)
+		usleep(1000);
+	while (!rules->end_simulation)
+	{
+		print_action(rules, philo->id, "is thinking");
+		philo_eat(philo);
+		print_action(rules, philo->id, "is sleeping");
+		precise_usleep(rules->time_to_sleep, rules);
+	}
+	return (NULL);
 }
 
 int	check_must_eat(t_rules *rules)
