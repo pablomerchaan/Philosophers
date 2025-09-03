@@ -11,7 +11,7 @@ void philo_eat(t_philo *philo)
     philo->meals_eaten++;
     pthread_mutex_unlock(&philo->rules->meal_lock);
     print_action(philo->rules, philo->id, "is eating");
-    precise_usleep(philo->rules->time_to_eat);
+    precise_usleep(philo->rules->time_to_eat, philo->rules);
     pthread_mutex_unlock(philo->right_fork);
     pthread_mutex_unlock(philo->left_fork);
 }
@@ -23,6 +23,11 @@ void *routine(void *arg)
 
 		philo = (t_philo *)arg;
 		rules = philo->rules;
+		if (philo->rules->nb_philos == 1)
+		{
+			one_philo(philo, rules);
+			return (NULL);
+		}
     if (philo->id % 2 == 0)
         usleep(1000);
     while (!rules->end_simulation)
@@ -30,7 +35,7 @@ void *routine(void *arg)
         print_action(rules, philo->id, "is thinking");
         philo_eat(philo);
         print_action(rules, philo->id, "is sleeping");
-        precise_usleep(rules->time_to_sleep);
+        precise_usleep(rules->time_to_sleep, rules);
     }
     return (NULL);
 }
@@ -69,6 +74,8 @@ void	run_sim(t_rules *rules)
 			{
 				print_action(rules, rules->philos[i].id, "died");
 				rules->end_simulation = 1;
+				pthread_mutex_unlock(&rules->meal_lock);
+				return ;
 			}
 			if (check_must_eat(rules) != 0)
 				rules->end_simulation = 1;

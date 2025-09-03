@@ -43,8 +43,10 @@ int				init_all(t_rules *rules);
 int				init_forks(t_rules *rules);
 int				init_philos(t_rules *rules);
 int				start_sim(t_rules *rules);
+void			cleanup(t_rules *rules);
+void			one_philo(t_philo *philo, t_rules *rules);
 void			print_action(t_rules *rules, int id, char *action);
-void			precise_usleep(long long time_ms);
+void			precise_usleep(long long time_ms, t_rules *rules);
 void      *philo_routine(void *arg);
 void			philo_eat(t_philo *philo);
 
