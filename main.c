@@ -1,5 +1,12 @@
 #include "philo.h"
 
+void precise_usleep(long long time_ms)
+{
+    long long start = get_time_ms();
+    while ((get_time_ms() - start) < time_ms)
+        usleep(500);
+}
+
 void print_action(t_rules *rules, int id, char *action)
 {
     pthread_mutex_lock(&rules->print_lock);

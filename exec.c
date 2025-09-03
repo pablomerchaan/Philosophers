@@ -1,12 +1,5 @@
 #include "philo.h"
 
-void precise_usleep(long long time_ms)
-{
-    long long start = get_time_ms();
-    while ((get_time_ms() - start) < time_ms)
-        usleep(500);
-}
-
 void philo_eat(t_philo *philo)
 {
     pthread_mutex_lock(philo->left_fork);
@@ -42,6 +35,26 @@ void *routine(void *arg)
     return (NULL);
 }
 
+int	check_must_eat(t_rules *rules)
+{
+	int	i;
+	int	j;
+
+	j = 0;
+	i = 0;
+	if (rules->must_eat < 0)
+		return (0);
+	while (i < rules->nb_philos)
+	{
+		if (rules->philos[i].meals_eaten >= rules->must_eat)
+			j++;
+		i++;
+	}
+	if (i == j)
+		return (1);
+	return (0);
+}
+
 void	run_sim(t_rules *rules)
 {
 	int	i;
@@ -57,9 +70,12 @@ void	run_sim(t_rules *rules)
 				print_action(rules, rules->philos[i].id, "died");
 				rules->end_simulation = 1;
 			}
+			if (check_must_eat(rules) != 0)
+				rules->end_simulation = 1;
 			pthread_mutex_unlock(&rules->meal_lock);
 			i++;
 		}
+		usleep(500);
 	}
 }
 

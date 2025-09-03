@@ -36,14 +36,15 @@ typedef struct s_rules
 } t_rules;
 
 
-int parsing_args(int argc, char **argv, t_rules *rules);
-int print_error(const char *msg);
-int	init_all(t_rules *rules);
-int init_forks(t_rules *rules);
-int	init_philos(t_rules *rules);
-int	start_sim(t_rules *rules);
-void print_action(t_rules *rules, int id, char *action);
 long long get_time_ms(void);
+int				parsing_args(int argc, char **argv, t_rules *rules);
+int				print_error(const char *msg);
+int				init_all(t_rules *rules);
+int				init_forks(t_rules *rules);
+int				init_philos(t_rules *rules);
+int				start_sim(t_rules *rules);
+void			print_action(t_rules *rules, int id, char *action);
+void			precise_usleep(long long time_ms);
 void      *philo_routine(void *arg);
 void			philo_eat(t_philo *philo);
 
